@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brotowali FC - Official Site</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Teko:wght@400;600&family=Inter:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        
+        h1, h2, h3, .brand-font {
+            font-family: 'Teko', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-bubble {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .chat-user {
+            background-color: #10b981;
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+            border-bottom-right-radius: 2px;
+        }
+
+        .chat-bot {
+            background-color: #334155;
+            color: #e2e8f0;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            border: 1px solid #475569;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .field-bg {
+            background-image: radial-gradient(#10b981 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-panel border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-futbol text-emerald-500 text-2xl"></i>
+                    <span class="brand-font text-3xl tracking-wide text-white">BROTOWALI <span class="text-emerald-500">FC</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="hover:text-emerald-400 px-3 py-2 rounded-md text-sm font-medium transition">Beranda</a>
+                        <a href="#sparing" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-md text-sm font-medium transition shadow-lg shadow-emerald-900/50">Ajak Sparing</a>
+                        <a href="#strategy" class="hover:text-emerald-400 px-3 py-2 rounded-md text-sm font-medium transition">Coach AI</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 field-bg pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 text-white leading-none">
+                JADILAH <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-500">LEGENDA</span><br>LAPANGAN
+            </h1>
+            <p class="mt-4 text-xl text-gray-400 max-w-2xl mx-auto">
+                Brotowali FC siap menerima tantangan. Area Demak dan sekitarnya. 
+                Sportivitas adalah prioritas, kemenangan adalah bonus.
+            </p>
+            <div class="mt-10 flex justify-center gap-4">
+                <a href="#sparing" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-8 rounded-full transition transform hover:scale-105 shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+                    <i class="fas fa-calendar-plus"></i> Atur Jadwal
+                </a>
+                <a href="#strategy" class="glass-panel hover:bg-slate-700 text-white font-bold py-3 px-8 rounded-full transition flex items-center gap-2 border border-slate-600">
+                    <i class="fas fa-robot"></i> Tanya Strategi
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
+        
+        <!-- Sparing Form Section -->
+        <section id="sparing" class="relative">
+            <div class="glass-panel p-8 rounded-2xl shadow-2xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-emerald-500 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition"></div>
+                
+                <h2 class="text-4xl text-white mb-6 flex items-center gap-3">
+                    <i class="fas fa-fire text-emerald-500"></i> Tantang Kami
+                </h2>
+                
+                <form id="bookingForm" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Nama Tim Lawan</label>
+                        <input type="text" id="teamName" required placeholder="Contoh: Garuda FC" 
+                            class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Tanggal</label>
+                            <input type="date" id="date" required 
+                                class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Jam (Malam)</label>
+                            <select id="time" required class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition">
+                                <option value="18:00">18:00 WIB</option>
+                                <option value="19:00">19:00 WIB</option>
+                                <option value="20:00">20:00 WIB</option>
+                                <option value="21:00">21:00 WIB</option>
+                                <option value="22:00">22:00 WIB</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Durasi</label>
+                            <select id="duration" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition">
+                                <option value="1 Jam">1 Jam</option>
+                                <option value="2 Jam">2 Jam</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Lokasi</label>
+                            <input type="text" id="location" value="Metro Futsal Mulyorejo" 
+                                class="w-full bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 transition">
+                            <p class="text-xs text-gray-500 mt-1">*Prioritas area Demak</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold py-4 rounded-lg shadow-lg transform transition active:scale-95 flex justify-center items-center gap-2">
+                        <i class="fab fa-whatsapp text-xl"></i> Kirim Tantangan ke WhatsApp
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- AI Strategy Section -->
+        <section id="strategy">
+            <div class="glass-panel p-0 rounded-2xl shadow-2xl h-full flex flex-col overflow-hidden border border-slate-700">
+                <div class="p-6 bg-slate-800 border-b border-slate-700 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                            <i class="fas fa-brain text-purple-400"></i> Coach AI
+                        </h2>
+                        <p class="text-xs text-gray-400">Asisten Strategi & Tips Futsal</p>
+                    </div>
+                    <div class="h-3 w-3 bg-green-500 rounded-full animate-pulse"></div>
+                </div>
+
+                <!-- Chat Area -->
+                <div id="chatBox" class="flex-1 p-4 overflow-y-auto h-[400px] bg-slate-900/50 flex flex-col space-y-3">
+                    <!-- Default Message -->
+                    <div class="chat-bubble chat-bot">
+                        Halo! Saya asisten AI Brotowali FC. Mau tanya soal formasi, cara bertahan, tips kiper, atau rotasi pemain?
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="p-4 bg-slate-800 border-t border-slate-700">
+                    <form id="aiForm" class="flex gap-2">
+                        <input type="text" id="aiInput" placeholder="Tanya: 'formasi terbaik lawan tim cepat'..." 
+                            class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition text-sm">
+                        <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white p-3 rounded-lg transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 mt-auto py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h3 class="brand-font text-3xl text-emerald-500 mb-2">BROTOWALI FC</h3>
+            <p class="text-gray-400 mb-4">Metro Futsal Mulyorejo, Demak, Jawa Tengah</p>
+            <div class="flex justify-center gap-6 mb-6">
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram fa-lg"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook fa-lg"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter fa-lg"></i></a>
+            </div>
+            <p class="text-gray-600 text-sm">© 2024 Brotowali FC. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- WhatsApp Logic ---
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const teamName = document.getElementById('teamName').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const duration = document.getElementById('duration').value;
+            const location = document.getElementById('location').value;
+
+            // Format tanggal agar lebih mudah dibaca (opsional, browser modern support toLocaleDateString)
+            const dateObj = new Date(date);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = dateObj.toLocaleDateString('id-ID', options);
+
+            const message = `Halo Admin Brotowali FC! 👋%0A%0ASaya ingin mengajukan tantangan *SPARING FUTSAL*.%0A%0A📋 *Detail Tantangan:*%0A⚽ *Tim:* ${teamName}%0A📅 *Tanggal:* ${formattedDate}%0A⏰ *Jam:* ${time}%0A⏳ *Durasi:* ${duration}%0A📍 *Lokasi:* ${location}%0A%0AMohon konfirmasinya. Terima kasih!`;
+
+            const phoneNumber = '6281226036058'; // Format internasional tanpa +
+            const url = `https://wa.me/${phoneNumber}?text=${message}`;
+
+            window.open(url, '_blank');
+        });
+
+        // --- Simulated AI Logic (Aman & Lokal) ---
+        const chatBox = document.getElementById('chatBox');
+        const aiForm = document.getElementById('aiForm');
+        const aiInput = document.getElementById('aiInput');
+
+        // Database Pengetahuan Sederhana
+        const knowledgeBase = [
+            {
+                keywords: ['formasi', 'posisi', 'susunan'],
+                response: "Untuk futsal 5 vs 5, ada beberapa formasi populer:<br>1. <b>1-2-1 (Diamond):</b> Seimbang untuk menyerang & bertahan.<br>2. <b>2-2 (Square):</b> Kuat di pertahanan, bagus untuk counter attack.<br>3. <b>4-0:</b> Strategi pro untuk penguasaan bola total."
+            },
+            {
+                keywords: ['bertahan', 'defense', 'kebobolan'],
+                response: "Tips bertahan:<br>1. Jangan buru-buru merebut bola, tutup jalur passing lawan.<br>2. Komunikasi antar pemain (Anchor dan Flank) sangat penting.<br>3. Pakai sistem <i>man-to-man</i> jika stamina kuat, atau <i>zonal marking</i> untuk hemat energi."
+            },
+            {
+                keywords: ['serang', 'attack', 'gol', 'skor'],
+                response: "Strategi menyerang:<br>1. Rotasi pemain adalah kunci! Jangan diam di satu tempat.<br>2. Manfaatkan <i>Pivot</i> (penyerang depan) sebagai pemantul bola.<br>3. Lakukan <i>one-two touch</i> cepat untuk membongkar pertahanan lawan."
+            },
+            {
+                keywords: ['stamina', 'fisik', 'lelah', 'capek'],
+                response: "Untuk menjaga stamina selama 2 jam:<br>1. Lakukan pergantian pemain setiap 5-7 menit.<br>2. Minum air sedikit tapi sering.<br>3. Jangan sprint tidak perlu, main pintar dengan posisi."
+            },
+            {
+                keywords: ['kiper', 'penjaga gawang'],
+                response: "Tips Kiper Futsal:<br>1. Perkecil sudut tembak dengan maju sedikit dari garis gawang (metode L).<br>2. Gunakan tangan untuk bola atas, kaki untuk bola bawah (split).<br>3. Jadilah orang pertama yang memulai serangan balik."
+            },
+            {
+                keywords: ['metro', 'lokasi', 'tempat'],
+                response: "Markas kami sering bermain di Metro Futsal Mulyorejo, Demak. Lapangannya standar, sirkulasi udara cukup baik."
+            },
+            {
+                keywords: ['halo', 'hai', 'pagi', 'siang', 'malam'],
+                response: "Halo! Ada yang bisa saya bantu untuk strategi tim Anda hari ini?"
+            }
+        ];
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            div.className = `chat-bubble ${sender === 'user' ? 'chat-user' : 'chat-bot'}`;
+            div.innerHTML = text;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function getBotResponse(input) {
+            input = input.toLowerCase();
+            
+            // Cek keyword dalam database
+            for (let item of knowledgeBase) {
+                if (item.keywords.some(keyword => input.includes(keyword))) {
+                    return item.response;
+                }
+            }
+            
+            // Jawaban Default jika tidak mengerti
+            return "Pertanyaan menarik! Intinya dalam futsal: Disiplin posisi dan komunikasi. Coba tanya spesifik tentang 'formasi', 'kiper', atau 'bertahan'.";
+        }
+
+        aiForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const text = aiInput.value.trim();
+            if (!text) return;
+
+            // Tampilkan pesan user
+            addMessage(text, 'user');
+            aiInput.value = '';
+
+            // Tampilkan 'sedang mengetik' (simulasi)
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'chat-bubble chat-bot text-xs italic text-gray-400';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerText = 'Coach AI sedang mengetik...';
+            chatBox.appendChild(typingDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Delay balasan bot
+            setTimeout(() => {
+                document.getElementById('typingIndicator').remove();
+                const response = getBotResponse(text);
+                addMessage(response, 'bot');
+            }, 800);
+        });
+
+        // Set tanggal minimum ke hari ini
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    </script>
+</body>
+</html>
